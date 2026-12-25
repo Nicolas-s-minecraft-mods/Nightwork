@@ -22,7 +22,7 @@ import net.minecraft.world.level.gamerules.GameRules;
 
 /** In-game tests of the fast night. Each test changes the clock of the level, so each test has its own batch. */
 public final class FastNightGameTests {
-    private static final int TIMEOUT = 4000;
+    private static final int TIMEOUT = 10_000;
     /** The items that a furnace cooks from 13,100 to 24,000: 10,900 ticks, 200 ticks for each item. */
     private static final int COOKED = 54;
     private static final int RESULT_SLOT = 2;
@@ -114,7 +114,7 @@ public final class FastNightGameTests {
                 helper.setBlock(new BlockPos(x, 2, 5 + z), Blocks.WHEAT);
             }
         }
-        sleeper.sleep();
+        sleeper.sleepWhenChunksTick(2 * size, () -> { });
         helper.onEachTick(() -> {
             sleeper.tick();
             if (!sleeper.isAwake()) {

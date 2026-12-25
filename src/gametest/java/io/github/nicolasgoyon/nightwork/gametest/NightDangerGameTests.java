@@ -15,9 +15,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /** In-game tests of the danger of the sleep. The GameTest world is a flat grass plain. */
 public final class NightDangerGameTests {
-    private static final int TIMEOUT = 2_000_000;
+    private static final int TIMEOUT = 10_000;
     /** The distance of the monsters, in blocks. */
     private static final int DISTANCE = 40;
+
+    /** The position of the bed in the plain, far from the blocks of the other tests. */
+    private static final BlockPos PLAIN = new BlockPos(3, 0, -80);
 
     private NightDangerGameTests() {
     }
@@ -26,7 +29,10 @@ public final class NightDangerGameTests {
     @GameTest(template = "empty", timeoutTicks = TIMEOUT, batch = "danger_plain")
     public static void aSleeperInAPlainGetsAnAttack(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, helper.absolutePos(new BlockPos(3, 0, 0)));
+        BlockPos plain = helper.absolutePos(PLAIN);
+        // The level gives no height for a chunk that is not loaded.
+        level.getChunk(plain);
+        BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, plain);
         Sleeper sleeper = Sleeper.create(helper, helper.relativePos(ground));
         sleeper.allowMonsters();
         float health = sleeper.player.getMaxHealth();

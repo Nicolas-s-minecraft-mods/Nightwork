@@ -17,6 +17,11 @@ final class ChunkLedger {
         total += ticks;
     }
 
+    /** Makes a chunk known. From here, it keeps its missing ticks until the next call of {@link #take}. */
+    void register(long chunk) {
+        served.putIfAbsent(chunk, last);
+    }
+
     /** Gives the missing ticks of a chunk, and sets them to 0. */
     int take(long chunk) {
         long before = served.containsKey(chunk) ? served.get(chunk) : last;
