@@ -34,9 +34,8 @@ final class CropCatchUp {
         this.level = level;
     }
 
-
+    /** Gives the missing ticks to the plants of a chunk. */
     void run(LevelChunk chunk, int ticks) {
-
         long positions = (long) ticks * level.getGameRules().get(GameRules.RANDOM_TICK_SPEED);
         if (positions <= 0) {
             return;
@@ -54,7 +53,6 @@ final class CropCatchUp {
                 BlockPos pos = level.getBlockRandomPos(minX, minY, minZ, SECTION_MASK);
                 BlockState state = section.getBlockState(pos.getX() & SECTION_MASK, pos.getY() & SECTION_MASK,
                         pos.getZ() & SECTION_MASK);
-
                 if (state.isRandomlyTicking() && state.is(NightworkTags.GROWS)) {
                     grow(state, pos);
                 }
