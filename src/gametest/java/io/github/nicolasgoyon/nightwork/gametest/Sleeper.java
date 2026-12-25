@@ -4,6 +4,7 @@ import com.mojang.authlib.GameProfile;
 import io.github.nicolasgoyon.nightwork.config.NightworkConfig;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
+import java.util.concurrent.locks.LockSupport;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -31,7 +32,7 @@ final class Sleeper {
 
     final ServerPlayer player;
     private static final int DARK_TICKS = 100;
-    private static final long LOAD_NANOS = 20_000_000_000L;
+    private static final long LOAD_WAIT_NANOS = 5_000_000L;
     private static final int VIEW_CHUNKS = 5;
     private static final double CLEAN_RANGE = 200.0;
 
@@ -117,13 +118,12 @@ final class Sleeper {
 
     /**
      * Puts the player in the bed when the chunks around the bed tick their entities. The chunks load on other threads, and
-     * the GameTest server does not wait between two ticks. Thus the limit is a real time.
+     * the GameTest server does not wait between two ticks. Thus this method waits a short real time in each tick.
      */
     void sleepWhenChunksTick(int distance, Runnable before) {
         PlayerList players = helper.getLevel().getServer().getPlayerList();
         players.setViewDistance(VIEW_CHUNKS);
         players.setSimulationDistance(VIEW_CHUNKS);
-        long deadline = System.nanoTime() + LOAD_NANOS;
         helper.startSequence().thenIdle(DARK_TICKS).thenWaitUntil(() -> {
             ServerLevel level = helper.getLevel();
             boolean ready = true;
@@ -132,7 +132,10 @@ final class Sleeper {
                     ready &= level.isPositionEntityTicking(bed.offset(x, 0, z));
                 }
             }
-            helper.assertTrue(ready || System.nanoTime() > deadline, "The chunks around the bed must tick");
+            if (!ready) {
+                LockSupport.parkNanos(LOAD_WAIT_NANOS);
+            }
+            helper.assertTrue(ready, "The chunks around the bed must tick");
         }).thenExecute(() -> {
             before.run();
             startSleep();
