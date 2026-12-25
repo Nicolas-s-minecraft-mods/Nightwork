@@ -23,4 +23,14 @@ class ChunkLedgerTest {
         ledger.add(8);
         assertEquals(8, ledger.take(2L));
     }
+
+    @Test
+    void aRegisteredChunkKeepsItsTicksUntilItsTurn() {
+        ChunkLedger ledger = new ChunkLedger();
+        ledger.add(100);
+        ledger.add(8);
+        ledger.register(3L);
+        ledger.add(9);
+        assertEquals(17, ledger.take(3L));
+    }
 }

@@ -29,6 +29,8 @@ public final class CatchUp {
 
     private final Map<ServerLevel, LevelData> levels = new HashMap<>();
     private final Deque<Work> queue = new ArrayDeque<>();
+    /** True when the ledgers have missing ticks that came after the last fill of the queue. */
+    private boolean added;
 
     public CatchUp(MinecraftServer server) {
         for (ServerLevel level : server.getAllLevels()) {
@@ -38,18 +40,22 @@ public final class CatchUp {
 
     /** Adds missing ticks for all the chunks that tick. */
     public void add(int ticks) {
-        boolean idle = queue.isEmpty();
+        added = true;
         for (LevelData data : levels.values()) {
             data.ledger().add(ticks);
             data.animals().add(ticks);
-            // With work that stays, the chunks of the queue get the new ticks when their turn comes.
-            if (idle) {
-                ChunkMapAccessor chunks = (ChunkMapAccessor) data.level().getChunkSource().chunkMap;
-                for (ChunkHolder holder : chunks.nightwork$getVisibleChunkMap().values()) {
-                    LevelChunk chunk = holder.getTickingChunk();
-                    if (chunk != null) {
-                        queue.add(new Work(data, chunk));
-                    }
+        }
+    }
+
+    /** Puts all the chunks that tick in the queue. */
+    private void fillQueue() {
+        for (LevelData data : levels.values()) {
+            ChunkMapAccessor chunks = (ChunkMapAccessor) data.level().getChunkSource().chunkMap;
+            for (ChunkHolder holder : chunks.nightwork$getVisibleChunkMap().values()) {
+                LevelChunk chunk = holder.getTickingChunk();
+                if (chunk != null) {
+                    data.ledger().register(chunk.getPos().pack());
+                    queue.add(new Work(data, chunk));
                 }
             }
         }
@@ -63,7 +69,14 @@ public final class CatchUp {
      */
     public boolean run(long budgetNanos) {
         long start = System.nanoTime();
-        while (!queue.isEmpty()) {
+        while (true) {
+            if (queue.isEmpty() && added) {
+                added = false;
+                fillQueue();
+            }
+            if (queue.isEmpty()) {
+                break;
+            }
             Work work = queue.poll();
             LevelChunk chunk = work.chunk();
             if (chunk.getFullStatus().isOrAfter(FullChunkStatus.BLOCK_TICKING)) {
@@ -83,6 +96,6 @@ public final class CatchUp {
         for (LevelData data : levels.values()) {
             data.animals().run();
         }
-        return queue.isEmpty();
+        return queue.isEmpty() && !added;
     }
 }
