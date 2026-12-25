@@ -55,9 +55,9 @@ the mod gives the missing ticks to these objects of the loaded chunks:
 
 ## Moon on the screen
 
-A half circle shows the path of the moon while the player is in bed. The left end is the start of the night, and the
-right end is the morning. The small moon has the phase of the moon in the sky. The text gives the real time to the
-morning, from the measured speed of the clock.
+A half oval near the middle of the screen shows the path of the moon while the player is in bed. The left end is the
+start of the night, and the right end is the morning. The small moon has the phase of the moon in the sky. The screen
+shows no number.
 
 ## Connection with other mods
 
