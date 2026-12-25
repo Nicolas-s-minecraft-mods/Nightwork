@@ -68,7 +68,15 @@ morning, from the measured speed of the clock.
 - **Events** `SleepTimeEvent.Start`, `Advance` and `End`: for a system with no block, for example a simulation of a
   world.
 
+## Tests with other mods
+
+- The GameTests pass with Lithium, C2ME and Dynamic Trees.
+- A night in a closed house in the modpack of Folkhold takes 38.8 s. A furnace smelts 55 items, and this is the quantity
+  of a full night.
+
 ## Not checked
 
-- The mod with Lithium, C2ME and Dynamic Trees.
+- The effect of the tag `nightwork:grows` on the trees of Dynamic Trees.
+- The growth in the winter of Serene Seasons.
+- The time of the server tick on a large base.
 - A server with many players.
