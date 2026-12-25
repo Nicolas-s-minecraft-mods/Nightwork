@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+issueTrackerURL = "https://github.com/Nicolas-s-minecraft-mods/Nightwork/issues"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+displayURL = "https://github.com/Nicolas-s-minecraft-mods/Nightwork"
+bannerFile = "nightwork_logo.png"
+iconFile = "nightwork_logo.png"
+# The mod list shows the translated description (key: neoforge.screen.mods.info.description.<mod_id>) when it exists.
+description = '''${mod_description}'''
+
+# The end of the vanilla sleep, the state of the furnaces and the list of the loaded chunks.
+[[mixins]]
+config = "nightwork.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
