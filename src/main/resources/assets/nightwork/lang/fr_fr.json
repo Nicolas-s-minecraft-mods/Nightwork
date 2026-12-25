@@ -1,0 +1,19 @@
+{
+  "nightwork.moon.time": "Matin dans %s s",
+  "nightwork.moon.waiting": "En attente du passage de la nuit",
+  "neoforge.screen.mods.info.description.nightwork": "Dormir fait passer la nuit rapidement. Les fours et les cultures rattrapent leur retard, et les monstres peuvent toujours attaquer.",
+  "nightwork.configuration.nightSeconds": "Durée de la nuit (s)",
+  "nightwork.configuration.nightSeconds.tooltip": "Durée réelle d'une nuit complète quand les joueurs dorment. 0 : la nuit passe d'un coup.",
+  "nightwork.configuration.sleepTickRate": "Ticks par seconde en dormant",
+  "nightwork.configuration.sleepTickRate.tooltip": "Vitesse maximale du jeu quand tous les joueurs dorment. 20 : aucun changement.",
+  "nightwork.configuration.movementFactor": "Vitesse des villageois",
+  "nightwork.configuration.movementFactor.tooltip": "Vitesse de déplacement des villageois quand tous les joueurs dorment. 1 : aucun changement.",
+  "nightwork.configuration.catchUpFactor": "Travail de la nuit",
+  "nightwork.configuration.catchUpFactor.tooltip": "Part de la nuit que reçoivent les fours, les cultures et les animaux. 1 : une nuit complète.",
+  "nightwork.configuration.catchUpBudgetMs": "Temps de calcul (ms)",
+  "nightwork.configuration.catchUpBudgetMs.tooltip": "Temps maximal consacré au travail de la nuit dans un tick du serveur.",
+  "nightwork.configuration.attackersPerPlayer": "Monstres par dormeur",
+  "nightwork.configuration.attackersPerPlayer.tooltip": "Nombre maximal de monstres qui attaquent un joueur endormi à découvert. 0 : aucune attaque.",
+  "nightwork.configuration.showMoon": "Afficher la lune",
+  "nightwork.configuration.showMoon.tooltip": "Affiche la position de la lune et le temps avant le matin quand vous êtes au lit."
+}

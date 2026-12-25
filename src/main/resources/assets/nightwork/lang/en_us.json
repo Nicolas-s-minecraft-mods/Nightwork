@@ -1,0 +1,19 @@
+{
+  "nightwork.moon.time": "Morning in %s s",
+  "nightwork.moon.waiting": "Waiting for the night to pass",
+  "neoforge.screen.mods.info.description.nightwork": "Sleep makes the night pass fast. The furnaces and the crops catch up, and the monsters can still attack.",
+  "nightwork.configuration.nightSeconds": "Length of the night (s)",
+  "nightwork.configuration.nightSeconds.tooltip": "Real time of a full night while the players sleep. 0: the night jumps to the morning.",
+  "nightwork.configuration.sleepTickRate": "Ticks per second during sleep",
+  "nightwork.configuration.sleepTickRate.tooltip": "Highest speed of the game while all the players sleep. 20: no change.",
+  "nightwork.configuration.movementFactor": "Speed of the villagers",
+  "nightwork.configuration.movementFactor.tooltip": "Movement speed of the villagers while all the players sleep. 1: no change.",
+  "nightwork.configuration.catchUpFactor": "Work of the night",
+  "nightwork.configuration.catchUpFactor.tooltip": "Part of the night that the furnaces, the crops and the animals get. 1: a full night.",
+  "nightwork.configuration.catchUpBudgetMs": "Time for the work (ms)",
+  "nightwork.configuration.catchUpBudgetMs.tooltip": "Highest time for the work of the night in one server tick.",
+  "nightwork.configuration.attackersPerPlayer": "Monsters for each sleeper",
+  "nightwork.configuration.attackersPerPlayer.tooltip": "Highest number of monsters that attack one player who sleeps in an open place. 0: no attack.",
+  "nightwork.configuration.showMoon": "Show the moon",
+  "nightwork.configuration.showMoon.tooltip": "Shows the position of the moon and the time to the morning while you are in bed."
+}

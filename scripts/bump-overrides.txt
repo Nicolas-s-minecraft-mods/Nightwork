@@ -1,0 +1,2 @@
+# Bumps that replace the marker of a commit title (see scripts/version.py).
+# Format: <full commit hash or #N> <patch|minor|major|none>. "#N" is the squash commit of the pull request N.
