@@ -73,6 +73,7 @@ morning, from the measured speed of the clock.
 - The GameTests pass with Lithium, C2ME and Dynamic Trees.
 - A night in a closed house in the modpack of Folkhold takes 38.8 s. A furnace smelts 55 items, and this is the quantity
   of a full night.
+- Serene Seasons decides the growth of each crop. A crop that is out of season grows slowly, also in a fast night.
 
 ## Not checked
 
